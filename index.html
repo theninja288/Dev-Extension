@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>DevTitan V5.0.8 • Chrome Edition</title><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="workspace.css">
+<body><aside><h2><img src="icon48.png" width="32"> DevTitan</h2><small>CHROME EDITION　 /　 5.0.8</small><nav hidden>
+<button data-page="home">Overview</button><button data-page="newjob">New job</button><button data-page="history">Job history</button><button data-page="results">Results</button><button data-page="gallery">Files &amp; gallery</button><button data-page="forms">Webform Assistant</button><button data-page="admin">Administration</button><button data-page="settings">Settings</button></nav>
+<div id="identity"></div><button hidden id="logout">Sign out</button></aside>
+<main><header><div><small>WORKSPACE　 /　 LOCAL PROCESSING</small><h1 id="heading">Sign in</h1></div><span id="connection" role="status" data-state="checking">Checking server...</span></header>
+<div id="updatePanel" class="box checks" hidden><strong id="updateMessage" role="status"></strong><button id="viewUpdate" data-page="settings" hidden>View update</button></div>
+<div id="notice" role="alert" hidden></div>
+<section id="signin"><form class="box narrow" id="login"><h2>Connect to your team</h2><label>Username<input id="user" autocomplete="username" required></label><label>Password<input type="password" autocomplete="current-password" id="pass" required></label><button class="primary">Sign in</button><button type="button" hidden id="guestEntry">Continue as guest</button><p id="deviceCode"></p></form></section>
+<div id="activity" class="box" hidden><b id="jobname"></b><progress id="bar"></progress><p id="message"></p><p id="windowStatus" hidden role="status"></p><button id="pause">Pause</button> <button id="cancel">Cancel job</button></div>
+<section id="home" hidden><div id="homeReact"></div></section>
+<section id="newjob" hidden><div class="box"><h2>1　Choose links</h2><div class="grid"><label>Excel or CSV<input type="file" accept=".xlsx,.csv" id="file"></label><label>Or paste links, one per line<textarea id="links" placeholder="https://www.facebook.com/…"></textarea></label></div><p id="count"></p></div>
+<div class="box"><h2>2　Set up capture</h2><div class="grid"><label>Workflow<select id="mode"><option value="single">Single post</option><option value="comments">Post with comments and replies</option><option value="import">Import SDC screenshots</option><option value="video">Download video</option><option value="landing">Facebook profile landing</option><option value="timeline">Facebook timeline – Succeeding</option></select></label>
+<label>Filename<select id="naming"><option value="chronological">Chronological · 2026-01-12</option><option value="long">Long date · January 12, 2026</option><option value="rows">Rows · 1, 2, 3</option></select></label>
+<label>Workflow presets<select id="preset"></select></label></div>
+<label hidden id="importBox">SDC screenshots named after row numbers, such as 1.jpg or 2.png<input type="file" id="imports" accept="image/jpeg,image/png" multiple></label>
+<div id="dates"  hidden class="grid"><label>Inclusive stop date<input id="until" type="date"></label><label>Maximum height<select id="height"><option>5000</option><option>10000</option><option selected>15000</option><option>20000</option></select></label></div>
+<div class="checks"><label><input type="checkbox" id="video">Matching video</label><label><input type="checkbox" id="html">Save HTML for Webform Assistant</label></div>
+<p>HTML can contain private account information. Review before sharing. Matching video sends post links to your coordinator for download. Your browser credentials stay local.</p>
+<button id="savePreset">Save preset</button> <button id="deletePreset">Delete preset</button></div>
+<div class="box"><button class="primary right" id="start">Start job →</button><button id="folder">Choose output folder</button> <span id="destination">Local library</span> <button id="localOnly" hidden>Use local library only</button><p>Each new job gets its own folder named after the spreadsheet. Repeat names use (2), (3) and so on. Resume keeps the original folder.</p><p>Keep the dashboard open. Complete any sign-in or verification when prompted.</p></div></section>
+<section id="history" hidden><div class="box"><input id="search" placeholder="Search jobs"><div id="historyList"></div></div></section>
+<section id="results" hidden><div id="jobReact"></div><div id="reportPanel"></div><div id="detail" class="box">Select a job in Job history.</div></section>
+<section id="gallery" hidden><div class="box"><div class="grid"><input placeholder="Filter by job, file or URL" id="filter"><select id="kind"><option value="">All files</option><option value="jpg">Screenshots</option><option value="movie">Videos</option><option value="txt">Source files</option></select></div><div id="library"></div></div></section>
+<section id="forms" hidden><div class="box" id="reportBox"><h2>Prepare a report</h2><p>Choose the destination carefully. Preview and verification only read the selected report. Attaching can save immediately. Final submission stays manual.</p><label>Job<select id="formJob"></select></label><label>Open report<select id="report"></select></label><div class="checks"><label><input id="include" type="checkbox" checked>Include videos</label></div><button id="refresh">Refresh tabs</button> <button id="preview">Preview</button> <button id="attach" disabled class="primary">Attach reviewed rows</button> <button id="verify">Verify attachments</button> <button id="stopUpload">Stop</button><p id="transfer"></p><div id="checks" aria-live="polite"></div><div id="review"></div></div></section>
+<section id="settings" hidden>
+<div class="box">
+  <h2>Extension updates</h2>
+  <p id="installedVersion"></p>
+  <strong id="updateStatus" role="status"></strong>
+  <p id="updateNotes" hidden></p>
+  <div class="checks">
+    <button id="checkRelease">Check for updates</button>
+    <button id="downloadUpdate" class="primary" hidden>Download update</button>
+  </div>
+  <div id="updateHelp" hidden>
+    <p>Finish all jobs and transfers before installing. Keep DevTitan installed to preserve your local library.</p>
+    <ol>
+      <li>Extract the downloaded ZIP and open the <b>extension</b> folder.</li>
+      <li>Copy its contents into the DevTitan folder Chrome already uses. Replace the files, including <b>manifest.json</b>.</li>
+      <li>Go to <b>chrome://extensions</b>, click <b>Reload</b> on DevTitan, then reopen it and check the installed version.</li>
+    </ol>
+  </div>
+</div>
+<div class="box narrow"><label>Worker name<input id="label"></label><button id="rename">Save name</button><h2>Account</h2><form id="password"><label>Current password<input type="password" id="old" required></label><label>New password<input type="password" id="next" minlength="12" required></label><button>Change password</button></form><p id="usage"></p><button id="clearLocal">Clear completed local jobs</button></div></section>
+<section id="admin" hidden><button id="reload">Refresh usage</button><div id="controls"></div></section>
+<dialog id="modal"><button id="close">Close</button><div id="content"></div></dialog>
+</main>
+<script src="vendor/exceljs.min.js"></script><script src="vendor/jszip.min.js"></script><script src="workspace.js"></script><script src="app.js"></script></body></html>

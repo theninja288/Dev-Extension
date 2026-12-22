@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "DevTitan 5.0.8 - Online Chrome Edition",
+  "version": "5.0.8",
+  "minimum_chrome_version": "120",
+  "description": "Run social report jobs on this computer with DevTitan team scheduling.",
+  "permissions": [
+    "scripting",
+    "storage",
+    "notifications",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "launch.js"
+  },
+  "action": {
+    "default_title": "Open DevTitan 5.0.8 · Online"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "key": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArhtzvry7dwL1LdfCzU/rEzhMI1KGldzUfv538gCa0PlWuCxJNNaUPU+m0jbnzCG4VBAPxi0zAXOOzefdGgrpowOWQ7y6CgII+QLko3/aNo63WMfgo1Ftd3ciVnqiHPPSmaLM4TWG+o0XZpvrWbkxSeCNnt7Ocj6ui46FeL/CbXc9EJ80WqAGRFF4j0MpTbFXBb7wU3RapS4e4sxW1cOnl7keQqMTiAES65nroQw+JVek27xpRQGMaeLrGf13VzppZFgLQYEhBHCm5hNPL1KoOuzuheX+8RCYHzt3F11LhI++rnKlIx5J5OtLXtIS9BORctNE36oLHjjvWrZgLbIpB+45HQkUiosOcxl/+KPepk7cxqgCD2d0RoTiz2xrN7GGs+p5z2TKqTy6mtYbxdIib9wi2/X/KU+PUSyBM2m5Xz6kE/if17LwYCps0P57dgU7ONZREOzq9aB67kcZpIxd3RS1nKiZ64AdEjmDCRyVaHnjsIEF00b/QZweW0sbnKW7AgMBAAE="
+}
